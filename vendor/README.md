@@ -99,6 +99,7 @@ This is a list of grammars that Linguist selects to provide syntax highlighting 
 - **CAP CDS:** [SAP/cds-textmate-grammar](https://github.com/SAP/cds-textmate-grammar)
 - **CIL:** [google/selinux-policy-languages](https://github.com/google/selinux-policy-languages)
 - **CLIPS:** [psicomante/CLIPS-sublime](https://github.com/psicomante/CLIPS-sublime)
+- **CLLE:** [barrettotte/vscode-ibmi-languages](https://github.com/barrettotte/vscode-ibmi-languages)
 - **CMake:** [microsoft/vscode-cmake-tools](https://github.com/microsoft/vscode-cmake-tools)
 - **COBOL:** [spgennard/vscode_cobol](https://github.com/spgennard/vscode_cobol)
 - **CODEOWNERS:** [Alhadis/language-etc](https://github.com/Alhadis/language-etc)
@@ -276,6 +277,7 @@ This is a list of grammars that Linguist selects to provide syntax highlighting 
 - **HAProxy:** [abulimov/atom-language-haproxy](https://github.com/abulimov/atom-language-haproxy)
 - **HCL:** [hashicorp/syntax](https://github.com/hashicorp/syntax)
 - **HIP:** [mikomikotaishi/c.tmbundle](https://github.com/mikomikotaishi/c.tmbundle)
+- **HLASM:** [spgennard/vscode_cobol](https://github.com/spgennard/vscode_cobol)
 - **HLSL:** [tgjones/shaders-tmLanguage](https://github.com/tgjones/shaders-tmLanguage)
 - **HOCON:** [jacobwgillespie/language-hocon](https://github.com/jacobwgillespie/language-hocon)
 - **HTML:** [tree-sitter/tree-sitter-html](https://github.com/tree-sitter/tree-sitter-html) 🐌
@@ -631,6 +633,7 @@ This is a list of grammars that Linguist selects to provide syntax highlighting 
 - **Silverstripe Templates:** [gorriecoe/atom-silverstripe](https://github.com/gorriecoe/atom-silverstripe)
 - **Simple File Verification:** [Alhadis/language-etc](https://github.com/Alhadis/language-etc)
 - **Singularity:** [onnovalkering/vscode-singularity](https://github.com/onnovalkering/vscode-singularity)
+- **Skip:** [SkipLabs/vscode-skip](https://github.com/SkipLabs/vscode-skip)
 - **Skript:** [SkriptLang/skript-grammar](https://github.com/SkriptLang/skript-grammar)
 - **Slang:** [shader-slang/slang-vscode-extension](https://github.com/shader-slang/slang-vscode-extension)
 - **Slash:** [slash-lang/Slash.tmbundle](https://github.com/slash-lang/Slash.tmbundle)

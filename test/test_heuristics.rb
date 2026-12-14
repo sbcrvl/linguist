@@ -35,6 +35,15 @@ class TestHeuristics < Minitest::Test
     assert_equal [], Heuristics.call(file_blob("Markdown/symlink.md"), [Language["Markdown"]])
   end
 
+  def test_load_rejects_noncanonical_language_name
+    loader = Class.new(Heuristics)
+    config = loader.load_config
+    config['disambiguations'].first['rules'].first['language'] = 'ruby'
+    loader.stubs(:load_config).returns(config)
+
+    assert_raises(KeyError) { loader.all }
+  end
+
   def test_no_match_if_regexp_timeout
     skip("This test requires Ruby 3.2.0 or later") if Gem::Version.new(RUBY_VERSION) < Gem::Version.new('3.2.0')
 
@@ -273,6 +282,7 @@ class TestHeuristics < Minitest::Test
 
   def test_asm_by_heuristics
     assert_heuristics({
+      "HLASM" => all_fixtures("HLASM", "*.asm"),
       "Motorola 68K Assembly" => all_fixtures("Motorola 68K Assembly", "*.asm"),
       "Assembly" => all_fixtures("Assembly", "*.asm")
     })
@@ -367,6 +377,13 @@ class TestHeuristics < Minitest::Test
     assert_heuristics({
       "Common Lisp" => all_fixtures("Common Lisp", "*.cl"),
       "OpenCL" => all_fixtures("OpenCL", "*.cl")
+    })
+  end
+
+  def test_clp_by_heuristics
+    assert_heuristics({
+      "CLIPS" => all_fixtures("CLIPS", "*.clp"),
+      "CLLE" => all_fixtures("CLLE", "*.clp")
     })
   end
 

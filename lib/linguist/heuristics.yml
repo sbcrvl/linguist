@@ -112,6 +112,13 @@ disambiguations:
     pattern: '^(\/\/.+|((import|export)\s+)?(function|int|float|char)\s+((room|repeatedly|on|game)_)?([A-Za-z]+[A-Za-z_0-9]+)\s*[;\(])'
 - extensions: ['.asm']
   rules:
+  - language: HLASM
+    pattern:
+    - '(?i)^(?:[a-z@#$_][\w@#$]*)?[ \t]+(?:DSECT|RSECT)\b'
+    - '(?i)^(?:[a-z@#$_][\w@#$]*)?[ \t]+[AR]MODE[ \t]+(?:24|31|64|ANY)\b'
+    - '(?i)^(?:[a-z@#$_][\w@#$]*)?[ \t]+USING[ \t]+[^\s,]+,[ \t]*R?(?:1[0-5]|[0-9])\b'
+    - '^(?:[A-Za-z@#$_][\w@#$]*)?[ \t]+BR[ \t]+R?14\b'
+    - '(?i)^(?:[a-z@#$_][\w@#$]*)?[ \t]+STM[ \t]+R?14,R?12,12\(R?13\)'
   - language: Assembly
     pattern: '(?i)mov\s+[^\s]{2,},'
   - language: Motorola 68K Assembly
@@ -216,6 +223,16 @@ disambiguations:
     pattern: '^class'
   - language: OpenCL
     pattern: '\/\* |\/\/ |^\}'
+- extensions: ['.clp']
+  rules:
+  - language: CLIPS
+    pattern: '^\s*\(def(?:class|facts|function|generic|global|instances|message-handler|method|module|rule|template)\b'
+  - language: CLLE
+    pattern:
+    - '(?i)^\d*\s*(?:[a-z][a-z0-9_]*:\s*)?PGM\b'
+    - '(?i)\bENDPGM\b'
+    - '(?i)\bDCL\s+(?:VAR\()?&'
+    - '(?i)\b(?:CHGVAR|MONMSG)\b'
 - extensions: ['.cls']
   rules:
   - language: Visual Basic 6.0
@@ -991,10 +1008,10 @@ disambiguations:
   - language: SIP
 - extensions: ['.sk']
   rules:
+  - language: Skip
+    pattern: '^(?:module\s+(?:alias\s+)?\w+\s*[;=]|(?:(?:private|protected|native|mutable|value|base|extension|untracked|async|overridable|deferred|macro|frozen|readonly)\s+)*(?:class|trait|type|fun|const)\s+\w)'
   - language: Skript
     pattern: '\{[_a-zA-Z]\w*(?:::[\w*]+)*\}'
-  - language: Skip
-    pattern: '^(?:module|fun|native|val|var|let)\s'
 - extensions: ['.sol']
   rules:
   - language: Solidity
@@ -1173,7 +1190,7 @@ disambiguations:
     pattern: '\ABEGIN:VCARD'
 - extensions: ['.vim']
   rules:
-  - language: Vim9 script
+  - language: Vim9 Script
     pattern: '^\s*vim9script(?:\s+noclear)?\s*$'
   - language: Vim script
 - extensions: ['.w']
